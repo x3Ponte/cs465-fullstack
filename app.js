@@ -10,6 +10,8 @@ var usersRouter = require("./app_server/routes/users");
 var travelRouter = require("./app_server/routes/travel");
 // pulling in hbs directly so I can register my partials folder below.
 var handlebars = require("hbs");
+// connecting to mongodb when the app starts (db.js also loads my trip schema)
+require("./app_server/models/db");
 
 var app = express();
 
