@@ -16,13 +16,18 @@
                     <div>
                         <div class="body">
                             <h1>Travel</h1>
+                            {{!-- shows the error message from the controller if the API had a problem --}}
+                            {{#if message}}
+                            <p>{{message}}</p>
+                            {{/if}}
                             <ul id="sites">
-                                {{!-- loops over every trip the controller passed in from trips.json --}}
+                                {{!-- loops over every trip the controller got back from the API --}}
                                 {{#each trips}}
                                 <li>
-                                    <a href="/travel"><img src="/images/{{this.image}}" alt="Img"></a>
+                                    {{!-- clicking the image now hits the API and shows that trip's JSON --}}
+                                    <a href="/api/trips/{{this.code}}"><img src="/images/{{this.image}}" alt="Img"></a>
                                     <h2><a href="/travel">{{this.name}}</a></h2>
-                                    {{!-- triple braces so the p tags in the description render as html instead of showing up as text --}}
+                                    {{!-- triple braces so the p tags in the description render as html --}}
                                     {{{this.description}}}
                                 </li>
                                 {{/each}}

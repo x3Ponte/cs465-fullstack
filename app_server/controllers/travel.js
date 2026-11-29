@@ -1,13 +1,40 @@
-// pulling in nodes built in file system module so I can read the json file
-var fs = require("fs");
+// the API endpoint the website pulls trips from now instead of the json file
+const tripsEndpoint = "http://localhost:3000/api/trips";
+const options = {
+  method: "GET",
+  headers: {
+    Accept: "application/json",
+  },
+};
 
-// reading trips.json and then turning it into a javascript array of trip objects the path is relative to where I run npm start which is the travlr folder...
-var trips = JSON.parse(fs.readFileSync("./data/trips.json", "utf8"));
+// old way of reading trips straight from the file just keeping it commented out for reference..
+// var fs = require('fs');
+// var trips = JSON.parse(fs.readFileSync('./data/trips.json', 'utf8'));
 
 /* GET travel view */
-// here the controller now passes the trips array to the view along with the title
-const travel = (req, res) => {
-  res.render("travel", { title: "Travlr Getaways", trips });
+// async so I can await the fetch call to the API before rendering the page.
+const travel = async function (req, res, next) {
+  // console.log('TRAVEL CONTROLLER BEGIN');
+  await fetch(tripsEndpoint, options)
+    .then((response) => response.json())
+    .then((json) => {
+      // console.log(json);
+      let message = null;
+      // if the API didnt send back an array then something went wrong
+      if (!(json instanceof Array)) {
+        message = json.message || "API lookup error";
+        json = [];
+      } else {
+        // got an array but it's empty... so then theres nothing to show
+        if (!json.length) {
+          message = "No trips exist in our database!";
+        }
+      }
+      res.render("travel", { title: "Travlr Getaways", trips: json, message });
+    })
+    // if the API cant be reached at all then send back a 500
+    .catch((err) => res.status(500).send(err.message));
+  // console.log('TRAVEL CONTROLLER AFTER RENDER');
 };
 
 module.exports = {
