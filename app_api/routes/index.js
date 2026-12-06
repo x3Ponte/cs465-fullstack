@@ -5,10 +5,16 @@ const router = express.Router(); // Router logic
 const tripsController = require("../controllers/trips");
 
 // define route for our trips endpoint
-// I'm using a plural noun for the collection and the trip code as the parameter
-router.route("/trips").get(tripsController.tripsList); // GET Method routes tripsList
+router
+  .route("/trips")
+  .get(tripsController.tripsList) // get method routes tripsList
+  .post(tripsController.tripsAddTrip); // post method adds a trip..
 
-// GET Method routes tripsFindByCode - requires parameter
-router.route("/trips/:tripCode").get(tripsController.tripsFindByCode);
+// GET/PUT/DELETE methods all need the tripCode parameter
+router
+  .route("/trips/:tripCode")
+  .get(tripsController.tripsFindByCode) // GET method finds one trip
+  .put(tripsController.tripsUpdateTrip) // PUT method updates a trip
+  .delete(tripsController.tripsDeleteTrip); // DELETE method removes a trip
 
 module.exports = router;
