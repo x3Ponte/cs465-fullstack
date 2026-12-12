@@ -1,15 +1,15 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { RouterOutlet, RouterLink } from '@angular/router';
+import { RouterOutlet } from '@angular/router';
+import { NavbarComponent } from './navbar/navbar.component';
 
 @Component({
-  imports: [RouterOutlet, RouterLink],
+  imports: [RouterOutlet, NavbarComponent],
   selector: 'app-root',
   styleUrl: './app.component.css',
-  // newer angular defaults to onpush. eager lets the page update when the api data comes back
+  // newer angular defaults to onpush eager lets the page update when the API data comes back..
   changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './app.component.html',
 })
 export class App {
-  // shows up in the navbar at the top of every page..
   title = 'Travlr Getaways Admin';
 }

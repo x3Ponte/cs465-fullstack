@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { TripCardComponent } from '../trip-card/trip-card.component';
 import { TripDataService } from '../services/trip-data.service';
 import { Trip } from '../models/trip';
+import { AuthenticationService } from '../services/authentication.service';
 
 @Component({
   selector: 'app-trip-listing',
@@ -11,7 +12,7 @@ import { Trip } from '../models/trip';
   imports: [CommonModule, TripCardComponent],
   templateUrl: './trip-listing.component.html',
   styleUrl: './trip-listing.component.css',
-  // newer angular defaults to OnPush then Eager lets the page update when the api data comes back
+  // newer angular defaults to OnPush, Eager lets the page update when the api data comes back...
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class TripListingComponent implements OnInit {
@@ -22,8 +23,14 @@ export class TripListingComponent implements OnInit {
   constructor(
     private tripDataService: TripDataService,
     private router: Router,
+    private authenticationService: AuthenticationService,
   ) {
     console.log('trip-listing constructor');
+  }
+
+  // the template uses this to hide the Add Trip button when I'm logged out..
+  public isLoggedIn(): boolean {
+    return this.authenticationService.isLoggedIn();
   }
 
   // sends the admin to the add trip form
@@ -31,7 +38,7 @@ export class TripListingComponent implements OnInit {
     this.router.navigate(['add-trip']);
   }
 
-  // asks the service for every trip and saves them so the cards can render.
+  // this just asks the service for every trip and saves them so the cards can render
   private getStuff(): void {
     this.tripDataService.getTrips().subscribe({
       next: (value: any) => {
@@ -44,7 +51,7 @@ export class TripListingComponent implements OnInit {
         console.log(this.message);
       },
       error: (error: any) => {
-        // the api sends a 404 when the database is empty..
+        // the API sends a 404 when the database is empty.
         this.trips = [];
         this.message = 'There were no trips retrieved from the database';
         console.log('Error: ' + error.message);
@@ -52,7 +59,7 @@ export class TripListingComponent implements OnInit {
     });
   }
 
-  // runs when a trip card says it deleted its trip so the list refreshes
+  // runs when a trip card says it deleted its trip so the list refreshes..
   public onTripDeleted(): void {
     this.getStuff();
   }

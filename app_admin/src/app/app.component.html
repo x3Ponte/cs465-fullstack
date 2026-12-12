@@ -1,9 +1,6 @@
-<!-- navbar at the top clicking the title goes back to the trip list -->
-<nav class="navbar navbar-dark bg-dark mb-4">
-  <div class="container-fluid">
-    <a class="navbar-brand" routerLink="/">{{ title }}</a>
-  </div>
-</nav>
+<!-- the navbar component handles the logo/links/login/logout -->
+<app-navbar></app-navbar>
 <div class="container">
+  <!-- the router swaps the trip list, add form, edit form, and login page in here -->
   <router-outlet></router-outlet>
 </div>

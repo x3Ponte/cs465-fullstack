@@ -9,8 +9,11 @@
     <!-- innerHTML so the p tags in the description render as html -->
     <p class="card-text" [innerHTML]="trip.description"></p>
   </div>
-  <div class="card-footer d-flex gap-2">
-    <button (click)="editTrip(trip)" class="btn btn-info">Edit Trip</button>
-    <button (click)="deleteTrip(trip)" class="btn btn-outline-danger">Delete Trip</button>
-  </div>
+  <!-- Edit and Delete only show up for a logged in admin -->
+  @if (isLoggedIn()) {
+    <div class="card-footer d-flex gap-2">
+      <button (click)="editTrip(trip)" class="btn btn-info">Edit Trip</button>
+      <button (click)="deleteTrip(trip)" class="btn btn-outline-danger">Delete Trip</button>
+    </div>
+  }
 </div>
